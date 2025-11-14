@@ -1,0 +1,113 @@
+<div class="card bg-base-100 mx-auto shadow-block h-full overflow-y-auto">
+    <div class="mt-4 px-[16px]">
+      <!-- Ошибка -->
+      <div *ngIf="errorMessage" class="alert alert-error relative mb-4">
+        {{ errorMessage }}
+        <span class="close" (click)="errorMessage = null">X</span>
+      </div>
+  
+      <!-- Превью изображения -->
+      <figure *ngIf="formQuiz.previewImage">
+        <img [src]="formQuiz.previewImage" alt="Preview" class="max-w-full h-auto" (error)="formQuiz.previewImage = ''" />
+      </figure>
+  
+      <!-- Форма -->
+      <div class="edit-quiestion-wrapper questions-wrapper">
+  
+        <!-- Активен -->
+         <div class="controll-wrapper flex items-center justify-center gap-8">
+            <div class="form-controll flex items-center gap-2 mt-2 my-4">
+                <label class="block text-lg text-danger">❗️ Активен квиз?</label>
+                <input [(ngModel)]="formQuiz.isActive" type="checkbox" class="checkbox checkbox-success" />
+              </div>
+        
+              <!-- Отображать на главной -->
+              <div class="form-controll flex items-center gap-2 my-4">
+                <label class="block text-lg text-danger">❗️ На главную страницу выводим?</label>
+                <input [(ngModel)]="formQuiz.isMainView" type="checkbox" class="checkbox checkbox-warning" />
+              </div>
+         </div>
+                 <!-- Превью изображение -->
+        <label class="block text-lg text-indigo-400 mt-4">Превью изображение</label>
+        <input [(ngModel)]="formQuiz.previewImage" (input)="refreshImage()" type="text" placeholder="https://quvi.top4winners.top/images..." class="input block w-full placeholder-gray-500 border border-indigo-200 bg-white px-5 py-2.5 text-gray-800 focus:border-indigo-500 focus:outline-none focus:ring focus:ring-indigo-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched" />
+        <!-- Название -->
+        <label class="block text-lg text-indigo-400">Название квиза 🇻🇳</label>
+        <input [(ngModel)]="formQuiz.title" type="text" placeholder="Название" class="input block w-full placeholder-gray-500 border border-indigo-200 bg-white px-5 py-2.5 text-gray-800 focus:border-indigo-500 focus:outline-none focus:ring focus:ring-indigo-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched" />
+        <!-- Название для админа -->
+        <label class="block text-lg text-indigo-400 mt-4">Название для админа 😎</label>
+        <input [(ngModel)]="formQuiz.titleAdm" type="text" placeholder="Для админки" class="input block w-full placeholder-gray-500 border border-indigo-200 bg-white px-5 py-2.5 text-gray-800 focus:border-indigo-500 focus:outline-none focus:ring focus:ring-indigo-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched" />
+
+        <!-- Описание -->
+        <label class="block text-lg text-indigo-400 mt-4">Описание 🇻🇳</label>
+        <textarea [(ngModel)]="formQuiz.description" placeholder="Описание" class="textarea w-full h-[100px] rounded-[22px] placeholder-gray-500 border border-indigo-200 bg-white px-5 py-2.5 text-gray-800 focus:border-indigo-500 focus:outline-none focus:ring focus:ring-indigo-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched"></textarea>
+  
+        <!-- Описание админа -->
+        <label class="block text-lg text-indigo-400 mt-4">Описание для админа 😎</label>
+        <textarea [(ngModel)]="formQuiz.descriptionAdm" placeholder="Для админов" class="textarea w-full h-[100px] rounded-[22px] placeholder-gray-500 border border-indigo-200 bg-white px-5 py-2.5 text-gray-800 focus:border-indigo-500 focus:outline-none focus:ring focus:ring-indigo-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched"></textarea>
+  
+        <!-- Первая страница -->
+        <label class="block text-lg text-indigo-400 mt-4">Текст первой страницы 🇻🇳</label>
+        <textarea [(ngModel)]="formQuiz.firstPage" placeholder="Приветствие" class="textarea w-full h-[100px] rounded-[22px] placeholder-gray-500 border border-indigo-200 bg-white px-5 py-2.5 text-gray-800 focus:border-indigo-500 focus:outline-none focus:ring focus:ring-indigo-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched"></textarea>
+
+        <!-- Первая страница -->
+        <label class="block text-lg text-indigo-400 mt-4">Текст первой для админа 😎</label>
+        <textarea [(ngModel)]="formQuiz.descrip" placeholder="Приветствие" class="textarea w-full h-[100px] rounded-[22px] placeholder-gray-500 border border-indigo-200 bg-white px-5 py-2.5 text-gray-800 focus:border-indigo-500 focus:outline-none focus:ring focus:ring-indigo-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched"></textarea>
+  
+  
+        <!-- Вопросы -->
+        <h3 class="text-xl text-center font-bold text-gray-500 mt-6 mb-2">Вопросы:</h3>
+        <div *ngFor="let question of formQuiz.questions; let i = index" class="questions-wrapper mt-4 p-4 border rounded-lg">
+          <div class="flex justify-between items-center mb-2">
+            <label class="text-xl text-indigo-500 font-bold">Вопрос {{ i + 1 }}</label>
+            <button (click)="removeQuestion(i)" class="btn btn-sm"> Удалить вопрос <svg  xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="#f00" d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8m0-18C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m2.59 6L12 10.59L9.41 8L8 9.41L10.59 12L8 14.59L9.41 17L12 13.41L15.59 17L17 15.59L13.41 12L17 8.41z"></path></svg></button>
+          </div>
+          <input [(ngModel)]="question.text" type="text" placeholder="Текст вопроса" class="input block w-full placeholder-gray-500 border border-indigo-200 bg-white px-5 py-2.5 text-gray-800 focus:border-indigo-500 focus:outline-none focus:ring focus:ring-indigo-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched" />
+          <label class="block text-lg text-indigo-400 mt-2">Изображение (опционально)</label>
+          <input [(ngModel)]="question.image" type="text" placeholder="URL" class="input block w-full placeholder-gray-500 border border-red-200 bg-white px-5 py-2.5 text-gray-800 focus:border-red-500 focus:outline-none focus:ring focus:ring-red-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched" />
+  
+          <div *ngFor="let answer of question.answers; let j = index" class="mt-2 flex gap-2 items-center">
+            <input [(ngModel)]="answer.text" type="text" placeholder="Ответ" class="input flex-1 placeholder-gray-500 border border-green-200 bg-white px-5 py-2.5 text-gray-800 focus:border-green-500 focus:outline-none focus:ring focus:ring-green-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched" />
+            <label class="flex items-center gap-1">
+              <input [(ngModel)]="answer.isCorrect" type="checkbox" class="checkbox checkbox-success checkbox-sm" /> Правильно
+            </label>
+            <input [(ngModel)]="answer.points" type="number" placeholder="0" class="input w-20 placeholder-gray-500 border border-green-200 bg-white px-5 py-2.5 text-gray-800 focus:border-green-500 focus:outline-none focus:ring focus:ring-green-300 focus:ring-opacity-40 ng-pristine ng-valid ng-touched" />
+            <button (click)="removeAnswer(i, j)" class="btn btn-circle icon-cancel hover:btn-error hover:fill-white hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="#e54545" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zm2.46-7.12l1.41-1.41L12 12.59l2.12-2.12l1.41 1.41L13.41 14l2.12 2.12l-1.41 1.41L12 15.41l-2.12 2.12l-1.41-1.41L10.59 14zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"></path></svg></button>
+          </div>
+          <button class="btn btn-sm mt-2" (click)="addAnswer(i)">+ Ответ</button>
+        </div>
+  
+        <div class="text-center mt-4">
+          <button class="btn btn-success" (click)="addQuestion()">+ Добавить вопрос</button>
+        </div>
+  
+        <!-- Кнопки -->
+        <div class="card-actions justify-center pt-10 pb-5 gap-4">
+          <button class="btn btn-ghost btn-error" (click)="cancel()">Отмена ❌</button>
+          <button
+            class="btn btn-ghost btn-success"
+            (click)="save()"
+            [disabled]="isLoading"
+          >
+            <span *ngIf="isLoading" class="loading loading-spinner"></span>
+            {{ mode === 'create' ? 'Создать Квиз ✅' : 'Сохранить ✅' }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- УСПЕХ -->
+<div *ngIf="successMessage" class="alert alert-success shadow-lg mb-4 w-fit">
+    <span class="font-bold text-lg">{{ successMessage }}</span>
+    <div class="flex-none">
+      <button class="btn btn-sm btn-ghost" (click)="successMessage = null">×</button>
+    </div>
+  </div>
+  
+  <!-- ОШИБКА -->
+  <div *ngIf="errorMessage" class="alert alert-error shadow-lg mb-4 w-fit max-w-fit">
+    <span class="font-bold text-lg">{{ errorMessage }}</span>
+    <div class="flex-none">
+      <button class="btn btn-sm btn-ghost" (click)="errorMessage = null">×</button>
+    </div>
+  </div>
+  </div>
+  
